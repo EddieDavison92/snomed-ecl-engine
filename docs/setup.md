@@ -32,15 +32,17 @@ adds about 31 MiB to the executable.
 
 ### Build in Docker
 
-The published executables and every benchmark use the `rust:1.93.1-bookworm`
-image. To build the same way:
+Linux releases use `rust:1.100.1-bookworm`. To reproduce the published
+[benchmarks](benchmarks.md), change the image to `rust:1.93.1-bookworm` and
+add `-e RUSTUP_TOOLCHAIN=1.93.1` before `-w` in both commands. This overrides
+the repository's toolchain pin inside the container.
 
 ```sh
 docker run --rm \
   -v "$PWD":/work \
   -v snomed-rust-cargo:/usr/local/cargo/registry \
   -e CARGO_TARGET_DIR=/work/target/linux-core \
-  -w /work rust:1.93.1-bookworm \
+  -w /work rust:1.100.1-bookworm \
   cargo build --locked --release --bin snomed-ecl-engine
 ```
 
@@ -53,7 +55,7 @@ docker run --rm \
   -v "$PWD":/work \
   -v snomed-rust-cargo:/usr/local/cargo/registry \
   -e CARGO_TARGET_DIR=/work/target/linux-unicode \
-  -w /work rust:1.93.1-bookworm \
+  -w /work rust:1.100.1-bookworm \
   sh -c 'apt-get update -qq && apt-get install -y -qq libicu-dev pkg-config &&
          cargo build --locked --release --features unicode --bin snomed-ecl-engine'
 ```

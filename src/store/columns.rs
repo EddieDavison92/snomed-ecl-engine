@@ -256,9 +256,9 @@ impl RowSets {
             let pairs = &self.values[bounds[0] as usize..bounds[1] as usize];
             ensure!(
                 pairs
-                    .chunks_exact(2)
-                    .zip(pairs.chunks_exact(2).skip(1))
-                    .all(|(left, right)| left < right),
+                    .as_chunks::<2>()
+                    .0
+                    .is_sorted_by(|left, right| left < right),
                 "Unordered language members"
             );
         }
@@ -298,8 +298,8 @@ mod tests {
             let mut encoded = Vec::new();
             compact.write(&mut encoded).unwrap();
             assert_eq!(encoded.len(), 8 + raw.len() * 4);
-            for (i, bytes) in encoded[8..].chunks_exact(4).enumerate() {
-                assert_eq!(u32::from_le_bytes(bytes.try_into().unwrap()), raw[i]);
+            for (i, bytes) in encoded[8..].as_chunks::<4>().0.iter().enumerate() {
+                assert_eq!(u32::from_le_bytes(*bytes), raw[i]);
             }
         }
     }

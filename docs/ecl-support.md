@@ -1,7 +1,9 @@
 # ECL support
 
-What this engine evaluates today, against ECL 2.3. Anything unsupported fails
-with an explicit error; no query returns a partial answer as a success.
+The engine targets [ECL 2.3](https://docs.snomed.org/snomed-ct-specifications/snomed-ct-expression-constraint-language)
+and the [2.3 grammars](https://github.com/IHTSDO/snomed-expression-constraint-language/tree/2.3/syntax).
+Unsupported expressions fail explicitly. The engine never returns a partial
+answer as a success.
 
 ## By feature
 
@@ -100,9 +102,9 @@ requires brackets because the grammar derives such a mix more than one way.
 
 ## Open questions
 
-Three grammar-valid forms have no clear meaning in the specification. The
-parser returns a `Semantic` error for each, which is distinct from `Unsupported`,
-until the specification settles them.
+The ECL 2.3 grammars admit three forms that the parser rejects with a
+`Semantic` error. One remains unclear. For the other two, upstream guidance
+supports rejection, but the published grammars have not changed.
 
 **Reverse flag inside an attribute group**, as in `* : { R 363698007 = X }`. Both
 grammars admit it. Reversal is defined through relationship source and
@@ -110,19 +112,27 @@ destination, while groups belong to the source, and the specification does not
 say how those identities compose.
 
 **Member filter without a refset operator**, as in `X {{ M active = true }}`. The
-ABNF permits it; the logical model only describes filters applied to `memberOf`
-results. [Upstream issue #10](https://github.com/IHTSDO/snomed-expression-constraint-language/issues/10)
-is unanswered.
+[reply to issue #10](https://github.com/IHTSDO/snomed-expression-constraint-language/issues/10#issuecomment-2663787900)
+confirms that a member filter does not imply `memberOf`. Write `^ X {{ M active = true }}`
+to select active members of reference set `X`.
 
-**Reverse flag with a concrete value.** Reversal selects source concepts, and a
-concrete value has no source concept. [Upstream issue #11](https://github.com/IHTSDO/snomed-expression-constraint-language/issues/11)
-is unanswered.
+**Reverse flag with a concrete value**, as in `* : R 1142135004 = #10`.
+A reversed attribute constrains the source concept and selects destination
+concepts. A number cannot be that source. The
+[reply to issue #11](https://github.com/IHTSDO/snomed-expression-constraint-language/issues/11#issuecomment-2668232979)
+proposes limiting the reverse flag to concept-valued attributes.
 
 Two further restrictions are specified rather than open, and are enforced:
 `memberOf` applies to concept-referencing reference sets, and a multiple-field
 projection may only be the final operation.
 
 ## Spelling
+
+Use `/* ... */` for comments and submit one expression at a time. The proposals
+for [line comments](https://github.com/IHTSDO/snomed-expression-constraint-language/issues/15)
+and [expression terminators](https://github.com/IHTSDO/snomed-expression-constraint-language/issues/14)
+are outside ECL 2.3. For several queries, send one JSON request per line to
+[`batch`](cli.md#answer-requests-in-batch).
 
 Both `^R` and `^r` are accepted, as are `R`, `r` and case-insensitive
 `reverseOf`. ABNF terminals are case-insensitive and the official parsing

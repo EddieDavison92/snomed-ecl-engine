@@ -67,19 +67,13 @@ attribute index, about 20 ms, and its first search loads the word index, about
 
 ## Blocked
 
-Three forms are valid under the grammar but have no clear meaning in the
-specification:
+ECL 2.3 does not explain how a reverse flag inside an attribute group,
+`* : { R 363698007 = X }`, affects group identity. The parser rejects it.
 
-- a reverse flag inside an attribute group, `* : { R 363698007 = X }`
-- a member filter with no refset operator, `X {{ M active = true }}`
-- a reverse flag applied to a concrete value
-
-Issues [#10](https://github.com/IHTSDO/snomed-expression-constraint-language/issues/10)
-and [#11](https://github.com/IHTSDO/snomed-expression-constraint-language/issues/11)
-cover the second and third, and both are unanswered. Until these are ruled on,
-guessing an interpretation would produce results that silently differ from
-other engines. The reasoning for each is in [open
-questions](ecl-support.md#open-questions).
+Upstream replies support rejecting member filters without `memberOf` and
+reverse flags on concrete values. If the proposed grammar changes are
+published, review whether these should become syntax errors. See
+[ECL support](ecl-support.md#open-questions).
 
 ## Out of scope
 

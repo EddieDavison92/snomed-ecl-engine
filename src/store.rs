@@ -604,7 +604,7 @@ pub fn sha256(path: &Path) -> Result<String> {
         }
         hash.update(&buffer[..n]);
     }
-    Ok(format!("{:x}", hash.finalize()))
+    Ok(hex::encode(hash.finalize()))
 }
 
 fn put_u64(out: &mut impl Write, value: u64) -> Result<()> {

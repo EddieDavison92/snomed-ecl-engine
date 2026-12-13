@@ -70,8 +70,8 @@ workflow:
 
 ```sh
 workflow=EddieDavison92/snomed-ecl-engine/.github/workflows/release.yml
-gh attestation verify snomed-ecl-engine-v0.2.1-x86_64-unknown-linux-gnu-default.tar.gz   --repo EddieDavison92/snomed-ecl-engine --signer-workflow "$workflow"
-gh attestation verify oci://ghcr.io/eddiedavison92/snomed-ecl-engine:0.2.1   --repo EddieDavison92/snomed-ecl-engine --signer-workflow "$workflow"
+gh attestation verify snomed-ecl-engine-v0.3.0-x86_64-unknown-linux-gnu-default.tar.gz   --repo EddieDavison92/snomed-ecl-engine --signer-workflow "$workflow"
+gh attestation verify oci://ghcr.io/eddiedavison92/snomed-ecl-engine:0.3.0   --repo EddieDavison92/snomed-ecl-engine --signer-workflow "$workflow"
 ```
 
 npm packages carry the equivalent provenance, which `npm audit signatures`
@@ -89,7 +89,7 @@ For standalone release executables:
 ```sh
 snomed-ecl-engine self-update --check
 snomed-ecl-engine self-update                 # asks before replacing the executable
-snomed-ecl-engine self-update --version 0.2.2 --yes
+snomed-ecl-engine self-update --version 0.3.0 --yes
 ```
 
 Self-update preserves the platform and build variant, verifies the archive
@@ -218,8 +218,8 @@ with an explicit error: no query returns a partial answer as a success.
   this engine's answer.
 - **Undefined forms.** Three forms are valid under the grammar but have no
   defined meaning in the specification, such as a reverse flag inside an
-  attribute group. The parser refuses them with a `Semantic` error rather than
-  guess, and two have open questions with SNOMED International.
+  attribute group. The parser returns a `Semantic` error for all three.
+  Upstream guidance supports rejecting the other two forms.
 
 [ECL support](docs/ecl-support.md) has the detail. Decimals keep their exact
 spelling and are never compared as binary floating point. Relationship groups

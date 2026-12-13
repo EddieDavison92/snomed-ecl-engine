@@ -94,7 +94,7 @@ fn cache_ttl_and_exclusive_reservation() {
 
 #[test]
 fn checksums_fail_closed() {
-    let digest = format!("{:x}", Sha256::digest(b"archive"));
+    let digest = hex::encode(Sha256::digest(b"archive"));
     for separator in ["  ", " *", "\t"] {
         let sum = checksum(
             &format!("{digest}{separator}asset.tar.gz\r\n"),
@@ -360,7 +360,7 @@ fn local_http_release_download_and_failures() {
     let server = Server::new(Duration::ZERO);
     let name = "snomed-ecl-engine-v99.1.0-x86_64-unknown-linux-gnu-default.tar.gz";
     let archive = tar_fixture(name, b"verified binary", false);
-    let sums = format!("{:x}  {name}\n", Sha256::digest(&archive));
+    let sums = format!("{}  {name}\n", hex::encode(Sha256::digest(&archive)));
     server.set("/releases/latest", 200, server.release(name));
     server.set("/releases/tags/v99.1.0", 200, server.release(name));
     server.set("/SHA256SUMS", 200, sums.clone());
@@ -384,7 +384,7 @@ fn local_http_release_download_and_failures() {
     server.set(
         "/SHA256SUMS",
         200,
-        format!("{:x}  unrelated\n", Sha256::digest(&archive)),
+        format!("{}  unrelated\n", hex::encode(Sha256::digest(&archive))),
     );
     assert!(client
         .download(&release, name)
@@ -485,7 +485,7 @@ fn explicit_release_updates_and_downgrades_are_refused() {
     server.set(
         "/SHA256SUMS",
         200,
-        format!("{:x}  {name}\n", Sha256::digest(&archive)),
+        format!("{}  {name}\n", hex::encode(Sha256::digest(&archive))),
     );
     server.set("/archive", 200, archive);
     run_at(

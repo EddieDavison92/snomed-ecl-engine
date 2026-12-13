@@ -2069,19 +2069,19 @@ fn description_filters_on_a_small_focus_agree_with_the_loaded_index() {
     let packed = temp.path().join("store.ecl");
     snomed_ecl_engine::store::pack(&destination, &packed).unwrap();
     let mut queries = vec![
-        format!("* {{{{ D active = 0 }}}}"),
-        format!("* {{{{ D active = 1 }}}}"),
+        "* {{ D active = 0 }}".to_string(),
+        "* {{ D active = 1 }}".to_string(),
         format!("<< {ROOT} {{{{ D type = fsn }}}}"),
         format!("<< {ROOT} {{{{ D type != fsn }}}}"),
-        format!("* {{{{ D language = en }}}}"),
-        format!("* {{{{ D language != en }}}}"),
-        format!("* {{{{ D id = 6000012 }}}}"),
+        "* {{ D language = en }}".to_string(),
+        "* {{ D language != en }}".to_string(),
+        "* {{ D id = 6000012 }}".to_string(),
         format!("* {{{{ D moduleId = {ROOT} }}}}"),
-        format!("* {{{{ D effectiveTime >= \"20260826\" }}}}"),
-        format!("* {{{{ D dialect = en-gb }}}}"),
-        format!("* {{{{ D dialect = en-gb (prefer) }}}}"),
-        format!("* {{{{ D dialect != en-gb }}}}"),
-        format!("* {{{{ D active = *, type = syn }}}}"),
+        "* {{ D effectiveTime >= \"20260826\" }}".to_string(),
+        "* {{ D dialect = en-gb }}".to_string(),
+        "* {{ D dialect = en-gb (prefer) }}".to_string(),
+        "* {{ D dialect != en-gb }}".to_string(),
+        "* {{ D active = *, type = syn }}".to_string(),
         format!("<< {LEFT} {{{{ D active = 0 }}}} {{{{ D language = en }}}}"),
     ];
     if cfg!(feature = "unicode") {

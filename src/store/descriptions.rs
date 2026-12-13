@@ -127,7 +127,9 @@ impl DescriptionIndex {
     pub fn dialects(&self, row: usize) -> impl Iterator<Item = (u32, u32)> + '_ {
         self.dialects
             .get(row)
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .map(|pair| (pair[0], pair[1]))
     }
 
@@ -399,8 +401,11 @@ impl Seeker {
         let mut bytes = vec![0; usize::try_from(count * 4)?];
         self.read(start + first * 4, &mut bytes)?;
         Ok(bytes
-            .chunks_exact(4)
-            .map(|b| u32::from_le_bytes(b.try_into().unwrap()))
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .copied()
+            .map(u32::from_le_bytes)
             .collect())
     }
     fn rows(&self, concept: u32) -> Result<Vec<DescriptionRow>> {
@@ -473,7 +478,12 @@ impl Seeker {
                 term: std::str::from_utf8(term)
                     .context("Invalid description UTF-8")?
                     .to_owned(),
-                dialects: pairs.chunks_exact(2).map(|p| (p[0], p[1])).collect(),
+                dialects: pairs
+                    .as_chunks::<2>()
+                    .0
+                    .iter()
+                    .map(|p| (p[0], p[1]))
+                    .collect(),
             });
         }
         Ok(rows)

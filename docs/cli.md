@@ -49,7 +49,7 @@ command to the user and wait for an explicit request before running it.
 ```sh
 snomed-ecl-engine self-update --check
 snomed-ecl-engine self-update
-snomed-ecl-engine self-update --version 0.2.2 --yes
+snomed-ecl-engine self-update --version 0.3.0 --yes
 ```
 
 `self-update [--check] [--version X] [--yes]` explicitly fetches the latest

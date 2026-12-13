@@ -16,12 +16,12 @@ jobs:
   check:
     name: Lint and test
     runs-on: ubuntu-latest
-    # Same image as the benchmarks: Rust 1.93.1, glibc 2.36 and ICU 72.
-    container: rust:1.93.1-bookworm
+    # Match the Linux release builds (glibc 2.36 and ICU 72).
+    container: rust:1.100.1-bookworm
     env:
       CARGO_TERM_COLOR: always
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install ICU and Python
         run: |
           apt-get update -qq
