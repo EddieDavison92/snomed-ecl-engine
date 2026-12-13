@@ -328,7 +328,7 @@ mod tests {
             "archive_sha256": "a".repeat(64), "source": source,
             "concept_count": 0, "active_concept_count": 0, "hierarchy_edges": 0,
             "attributes": 0, "concrete_attributes": 0, "concrete_values": 0,
-            "core_bytes": core.len(), "core_sha256": format!("{:x}", Sha256::digest(core)),
+            "core_bytes": core.len(), "core_sha256": hex::encode(Sha256::digest(core)),
             "display_bytes": 0, "display_sha256": "", "display_refsets": [],
             "displays_selected": 0, "module_dependencies": [], "capabilities": [],
         });

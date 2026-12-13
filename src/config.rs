@@ -55,7 +55,7 @@ impl Default for QueryConfig {
 impl QueryConfig {
     pub fn fingerprint(&self) -> Result<String> {
         use sha2::{Digest, Sha256};
-        Ok(format!("{:x}", Sha256::digest(serde_json::to_vec(self)?)))
+        Ok(hex::encode(Sha256::digest(serde_json::to_vec(self)?)))
     }
     pub fn read(path: &Path) -> Result<Self> {
         let mut config: Self = serde_json::from_reader(std::fs::File::open(path)?)?;

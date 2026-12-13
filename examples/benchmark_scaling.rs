@@ -7,7 +7,7 @@ use snomed_ecl_engine::{
     store::{sha256, Manifest, NumericStore},
 };
 use std::collections::{BTreeMap, HashSet};
-use std::io::Write;
+use std::fmt::Write;
 use std::path::Path;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Instant;
@@ -100,11 +100,14 @@ fn run(
                             codes.sort_unstable();
                             ensure!(codes.windows(2).all(|w| w[0] != w[1]), "Duplicate codes");
                             let mut hash = Sha256::new();
+                            let mut line = String::new();
                             for code in codes {
-                                writeln!(hash, "{code}")?;
+                                line.clear();
+                                writeln!(line, "{code}")?;
+                                hash.update(line.as_bytes());
                             }
                             ensure!(
-                                format!("{:x}", hash.finalize()) == reference.sha256,
+                                hex::encode(hash.finalize()) == reference.sha256,
                                 "Changed complete set: {}",
                                 case.id
                             );

@@ -106,7 +106,7 @@ impl Section {
         }
         ensure!(reader.position == self.length, "Truncated store section");
         ensure!(
-            format!("{:x}", hasher.finalize()) == self.sha256,
+            hex::encode(hasher.finalize()) == self.sha256,
             "Store checksum mismatch"
         );
         Ok(())

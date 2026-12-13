@@ -376,7 +376,7 @@ fn download(release: &Release, partial: &Path, key: &str) -> Result<()> {
         written == total,
         "Download ended at {written} of {total} bytes; try again"
     );
-    let actual = format!("{:x}", hash.finalize());
+    let actual = hex::encode(hash.finalize());
     if !actual.eq_ignore_ascii_case(&release.archive_file_sha256) {
         bail!(
             "The download's SHA-256 is {actual}, not the {} TRUD published; try again",

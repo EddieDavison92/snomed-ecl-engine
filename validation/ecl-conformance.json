@@ -9,21 +9,21 @@
       "example": "* : { R 363698007 = X }",
       "normative_status": "open",
       "error": "ParseErrorKind::Semantic",
-      "evidence": "docs/ecl-support.md#open-questions; tests/refinements.rs; IHTSDO/snomed-expression-constraint-language#11 open"
+      "evidence": "docs/ecl-support.md#open-questions; tests/refinements.rs"
     },
     {
       "form": "member filter without a refset operator",
       "example": "900000000000527005 {{M active=1}}",
-      "normative_status": "open",
+      "normative_status": "open: upstream guidance requires explicit memberOf",
       "error": "ParseErrorKind::Semantic",
-      "evidence": "docs/ecl-support.md#open-questions; tests/lexical.rs; logical model 4; IHTSDO/snomed-expression-constraint-language#10 open"
+      "evidence": "docs/ecl-support.md#open-questions; tests/lexical.rs; logical model 4; https://github.com/IHTSDO/snomed-expression-constraint-language/issues/10#issuecomment-2663787900"
     },
     {
       "form": "reverse flag with a concrete value",
       "example": "* : R 1142135004 = #10",
-      "normative_status": "open: reversal is defined through destination concepts; scalar reversal remains unresolved",
+      "normative_status": "open: upstream guidance limits reversal to concept-valued attributes",
       "error": "ParseErrorKind::Semantic",
-      "evidence": "docs/ecl-support.md#open-questions; tests/refinements.rs"
+      "evidence": "docs/ecl-support.md#open-questions; tests/refinements.rs; https://github.com/IHTSDO/snomed-expression-constraint-language/issues/11#issuecomment-2668232979"
     },
     {
       "form": "memberOf over reference sets outside the concept domain only",

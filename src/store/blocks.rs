@@ -55,7 +55,7 @@ impl Blocks {
         file.read_exact(&mut table)?;
         let mut next = HEADER + table_bytes;
         let mut entries = Vec::with_capacity(count as usize);
-        for entry in table.chunks_exact(ENTRY as usize) {
+        for entry in table.as_chunks::<{ ENTRY as usize }>().0 {
             let length = u32::from_le_bytes(entry[..4].try_into()?) as usize;
             ensure!(
                 length > 0 && length <= block_bytes as usize * 2,
