@@ -33,7 +33,9 @@ adds about 31 MiB to the executable.
 ### Build in Docker
 
 Linux releases use `rust:1.100.1-bookworm`. To reproduce the published
-[benchmarks](benchmarks.md), use `rust:1.93.1-bookworm` in both commands.
+[benchmarks](benchmarks.md), change the image to `rust:1.93.1-bookworm` and
+add `-e RUSTUP_TOOLCHAIN=1.93.1` before `-w` in both commands. This overrides
+the repository's toolchain pin inside the container.
 
 ```sh
 docker run --rm \
