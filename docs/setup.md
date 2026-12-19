@@ -10,7 +10,7 @@ the [CLI guide](cli.md); for the checks a change must pass, read
 cargo build --locked --release --bin snomed-ecl-engine
 ```
 
-Rust 1.93 or later; rustup selects the version pinned in `rust-toolchain.toml`.
+Rust 1.100.1 or later; rustup selects the version pinned in `rust-toolchain.toml`.
 A native Windows build needs the MSVC C++ build tools and the Windows SDK.
 
 `--no-default-features` leaves out the RF2 importer, giving a query-only
@@ -33,9 +33,9 @@ adds about 31 MiB to the executable.
 ### Build in Docker
 
 Linux releases use `rust:1.100.1-bookworm`. To reproduce the published
-[benchmarks](benchmarks.md), change the image to `rust:1.93.1-bookworm` and
-add `-e RUSTUP_TOOLCHAIN=1.93.1` before `-w` in both commands. This overrides
-the repository's toolchain pin inside the container.
+[benchmarks](benchmarks.md), use the source at tag `v0.3.0`, which still
+supports Rust 1.93.1. In both commands, use `rust:1.93.1-bookworm` and add
+`-e RUSTUP_TOOLCHAIN=1.93.1` before `-w` to override that tag's toolchain pin.
 
 ```sh
 docker run --rm \
@@ -156,8 +156,7 @@ TRUD_API_KEY=... scripts/record.sh ~/ecl/bin ~/ecl/library docs/recordings/setup
 
 The key is typed into the hidden login prompt from a temporary, ignored copy of
 the tape, which the script deletes. The script builds the image from
-[docs/recordings/Dockerfile](recordings/Dockerfile): VHS with a throwaway
-Secret Service, so `login` can save the key inside the container. The image is
-pinned to VHS 0.10.0: 0.12.0 captured no frames under Docker Desktop. Run it
-from a Linux filesystem, since Docker Desktop did not write the output through a
-WSL `/mnt/c` mount.
+[docs/recordings/Dockerfile](recordings/Dockerfile). It runs VHS with a
+throwaway Secret Service so `login` can save the key inside the container.
+Run it from a Linux filesystem, since Docker Desktop did not write the output
+through a WSL `/mnt/c` mount.

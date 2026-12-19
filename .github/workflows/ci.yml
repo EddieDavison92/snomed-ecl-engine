@@ -22,10 +22,10 @@ jobs:
       CARGO_TERM_COLOR: always
     steps:
       - uses: actions/checkout@v7
-      - name: Install ICU and Python
+      - name: Install ICU
         run: |
           apt-get update -qq
-          apt-get install -y -qq libicu-dev pkg-config python3 >/dev/null
+          apt-get install -y -qq libicu-dev pkg-config >/dev/null
           rustup component add rustfmt clippy
       - uses: Swatinem/rust-cache@v2
       - name: Format
@@ -40,6 +40,13 @@ jobs:
         run: cargo test --locked --no-default-features
       - name: Test, with term matching
         run: cargo test --locked --all-features
+
+  scripts:
+    name: Script tests
+    runs-on: ubuntu-latest
+    container: python:3.15.3-slim-bookworm
+    steps:
+      - uses: actions/checkout@v7
       - name: Script tests
         working-directory: scripts
         run: python3 -m unittest test_benchmark_corpus test_corpus_rf2

@@ -4,7 +4,7 @@ Changes reach `main` through pull requests. CI must pass before merging.
 
 ## Build and check
 
-Rust 1.93 or later; `rust-toolchain.toml` pins the exact version and rustup
+Rust 1.100.1 or later; `rust-toolchain.toml` pins the exact version and rustup
 selects it.
 
 ```sh

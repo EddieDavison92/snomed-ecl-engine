@@ -91,7 +91,7 @@ const manifest = {
   keywords: KEYWORDS,
   bin: { "snomed-ecl-engine": "bin/snomed-ecl-engine.js" },
   files: ["bin/"],
-  engines: { node: ">=18" },
+  engines: { node: ">=26" },
   optionalDependencies: optional,
 };
 fs.writeFileSync(path.join(wrapper, "package.json"), JSON.stringify(manifest, null, 2) + "\n");
