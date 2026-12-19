@@ -50,7 +50,7 @@ jobs:
             container: rust:1.100.1-bookworm
             variants: query default unicode
           - target: aarch64-unknown-linux-gnu
-            runner: ubuntu-24.04-arm
+            runner: ubuntu-26.04-arm
             container: rust:1.100.1-bookworm
             variants: query default unicode
           - target: aarch64-apple-darwin
