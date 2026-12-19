@@ -2,7 +2,7 @@
 name = "snomed-ecl-engine"
 version = "0.3.0"
 edition = "2021"
-rust-version = "1.93"
+rust-version = "1.100.1"
 description = "Compact SNOMED CT ECL engine and RF2 index builder"
 license = "MIT"
 readme = "README.md"
@@ -22,21 +22,21 @@ pkg-fmt = "tgz"
 pkg-fmt = "zip"
 
 [dependencies]
-anyhow = "1"
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
-sha2 = "0.11"
-hex = "0.4"
-zstd = { version = "0.14.3", default-features = false }
-zip = { version = "9.0.5", optional = true, default-features = false, features = ["deflate"] }
-ureq = { version = "3.5", optional = true, default-features = false, features = ["rustls"] }
-semver = { version = "1", optional = true }
-tar = { version = "0.4", optional = true }
-flate2 = { version = "1", optional = true }
-tempfile = { version = "3", optional = true }
+anyhow = "1.0.105"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+hex = "0.4.3"
+zstd = { version = "0.14.5", default-features = false }
+zip = { version = "9.10.0", optional = true, default-features = false, features = ["deflate"] }
+ureq = { version = "3.6.0", optional = true, default-features = false, features = ["rustls"] }
+semver = { version = "1.0.28", optional = true }
+tar = { version = "0.4.47", optional = true }
+flate2 = { version = "1.1.11", optional = true }
+tempfile = { version = "3.27.0", optional = true }
 # Keeps the TRUD API key in the operating system's credential store.
-keyring = { version = "4.2", optional = true }
-dialoguer = { version = "0.12", optional = true, default-features = false, features = ["password"] }
+keyring = { version = "4.2.0", optional = true }
+dialoguer = { version = "0.12.1", optional = true, default-features = false, features = ["password"] }
 
 [features]
 default = ["import", "download", "update-check"]
@@ -50,11 +50,11 @@ prompts = ["dep:dialoguer"]
 unicode = ["dep:cc", "dep:pkg-config"]
 
 [build-dependencies]
-cc = { version = "1", optional = true }
-pkg-config = { version = "0.3", optional = true }
+cc = { version = "1.15.0", optional = true }
+pkg-config = { version = "0.3.34", optional = true }
 
 [dev-dependencies]
-tempfile = "3"
+tempfile = "3.27.0"
 
 [profile.release]
 lto = "thin"

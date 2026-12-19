@@ -580,16 +580,23 @@ fn slow_or_bad_checks_do_not_block_or_report_errors() {
         server.set("/releases/latest", 200, body);
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("cache.json");
-        let time = std::time::Instant::now();
-        let worker = start_check(
+        let client = server.client(Duration::from_millis(50));
+        let (resume, wait) = std::sync::mpsc::sync_channel(0);
+        let worker = schedule_check(
             path.clone(),
             InstallMethod::Standalone,
             now(),
-            server.client(Duration::from_millis(50)),
             |_| panic!("failed check emitted a notice"),
+            |path, time| {
+                std::thread::spawn(move || {
+                    // The scheduler must return before the worker can continue.
+                    wait.recv_timeout(Duration::from_secs(5)).unwrap();
+                    refresh_cache(&path, time, &client);
+                })
+            },
         )
         .unwrap();
-        assert!(time.elapsed() < Duration::from_millis(100));
+        resume.send(()).unwrap();
         worker.join().unwrap();
         assert!(read_cache(&path).latest.is_none());
         assert!(!reserve(&path, now()).unwrap());

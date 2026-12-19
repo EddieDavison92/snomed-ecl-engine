@@ -1,6 +1,6 @@
 # VHS with a Secret Service, so the setup clip's `login` can save a TRUD key.
 # scripts/record.sh builds it; the keyring lives only as long as the container.
-FROM ghcr.io/charmbracelet/vhs:v2.0.0
+FROM ghcr.io/charmbracelet/vhs:v2.0.1
 # Keep the image's `stable` sources on its trixie base.
 RUN sed -i 's/\bstable\b/trixie/g' /etc/apt/sources.list.d/*.sources /etc/apt/sources.list 2>/dev/null; \
     apt-get update -qq \

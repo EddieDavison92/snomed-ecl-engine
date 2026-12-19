@@ -8,6 +8,8 @@ npx snomed-ecl-engine --help
 npm install --global snomed-ecl-engine
 ```
 
+Requires Node.js 26 or later.
+
 This package installs the prebuilt executable for Linux (x64 and arm64, glibc),
 macOS (x64 and arm64) or Windows (x64). It includes the RF2 importer but not
 term matching in description filters; for that, use the `unicode` build from
